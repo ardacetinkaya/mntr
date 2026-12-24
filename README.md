@@ -35,3 +35,7 @@ Network totals start at launch and count observed transfers on active Wi-Fi and 
 Start with [the sampler](mntr/Monitoring/Sampler.swift) to follow a reading into [the dashboard](mntr/Views/Dashboard.swift). The [measurement notes](Measurements.md) explain the calculations, sensor limits and checks. Tests live in [Tests](Tests).
 
 If a reading looks off, please include your Mac model, macOS version and what you compared it with.
+
+## License
+
+mntr is available under the [MIT License](LICENSE).
