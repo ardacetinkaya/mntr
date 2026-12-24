@@ -1,0 +1,54 @@
+name: Build and release DMG
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run tests
+        run: |
+          xcodebuild -project mntr.xcodeproj -scheme mntr -configuration Debug \
+            -destination 'platform=macOS,arch=arm64' -derivedDataPath "$RUNNER_TEMP/tests" test
+
+      - name: Build and verify disk image
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            ./scripts/build-dmg.sh "${GITHUB_REF_NAME#v}"
+          else
+            ./scripts/build-dmg.sh
+          fi
+          cd dist
+          shasum -a 256 -c *.dmg.sha256
+
+      - name: Save manual build
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mntr-arm64
+          path: |
+            dist/*.dmg
+            dist/*.dmg.sha256
+          if-no-files-found: error
+
+      - name: Publish tagged release
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.dmg dist/*.dmg.sha256 \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "mntr $GITHUB_REF_NAME" \
+            --generate-notes --notes "Apple silicon, macOS 14+. Drag mntr to Applications. This build is ad hoc signed and has not been notarized by Apple. Gatekeeper may block it."

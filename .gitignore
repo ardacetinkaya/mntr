@@ -42,3 +42,8 @@ Secrets.xcconfig
 .vscode/
 *.swp
 *~
+
+# Local distribution packages
+/dist/
+*.dmg
+*.dmg.sha256

@@ -22,6 +22,25 @@ xcodebuild -project mntr.xcodeproj -scheme mntr -configuration Release -derivedD
 open .build/Build/Products/Release/mntr.app
 ```
 
+## Make a disk image
+
+On an Apple silicon Mac with Xcode selected, run `./scripts/build-dmg.sh` from the project folder. It builds the Release app and writes a DMG and SHA-256 checksum to `dist/`. To set a version for the package and app, run `./scripts/build-dmg.sh 1.0.0`.
+
+Open the DMG, drag **mntr** onto **Applications**, eject the image and launch mntr from Applications. These builds use ad hoc signing. Gatekeeper may block downloaded copies. For wider distribution, use [Developer ID signing and Apple notarization](https://developer.apple.com/macos/distribution/).
+
+### GitHub releases
+
+Once the [workflow](.github/workflows/release.yml) is on the default branch, choose **Actions → Build and release DMG → Run workflow** to test it. Download the artifact from the completed run. Manual runs do not publish releases.
+
+To publish, tag a commit that includes the workflow and packaging script. Choose a new version for each release.
+
+```sh
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+A tag like `v1.0.0` runs the tests, builds the image and attaches `mntr-1.0.0-arm64.dmg` and its checksum to a GitHub Release. Ordinary branch pushes do not publish anything.
+
 ## Reading the numbers
 
 CPU usage covers the whole Mac. For individual apps, 100% means one core. Top apps compares the main processes of visible applications. Uptime includes sleep.
