@@ -2,6 +2,10 @@
 
 A small menu bar monitor for Apple silicon Macs running macOS 14 Sonoma or later. Click the waveform to see how your Mac is doing.
 
+<p align="center">
+  <img src="docs/images/mntr-dashboard.png" width="340" alt="mntr menu bar panel showing CPU, memory and network graphs, storage, GPU usage, CPU temperature, uptime and the top apps by CPU usage">
+</p>
+
 - **Click** to see CPU, memory, network, storage, GPU, temperature and uptime. The graphs cover the last minute.
 - **Expand** Memory, Network or Storage for more detail. Switch Top apps between CPU and memory.
 - **Right-click** for Settings or Quit. Settings lets you choose what appears, change the refresh interval and units, and turn on Launch at Login or notifications.
