@@ -30,9 +30,12 @@ Open the DMG, drag **mntr** onto **Applications**, eject the image and launch mn
 
 ### GitHub releases
 
-Once the [workflow](.github/workflows/release.yml) is on the default branch, choose **Actions → Build and release DMG → Run workflow** to test it. Download the artifact from the completed run. Manual runs do not publish releases.
+In **Actions → Build and release DMG → Run workflow**, select a branch and choose one of these options.
 
-To publish, tag a commit that includes the workflow and packaging script. Choose a new version for each release.
+- **Test a build.** Leave the release tag blank. Download the artifact from the completed run.
+- **Publish an existing tag.** Enter a tag such as `v1.0.1` that has no release yet. The [workflow](.github/workflows/release.yml) checks out the tagged code, runs tests and publishes the DMG and checksum. Running directly on a tag also publishes it.
+
+Pushing a new version tag publishes automatically. Tag a commit that includes the workflow and packaging script. Choose a new version for each release.
 
 ```sh
 git tag v1.0.0

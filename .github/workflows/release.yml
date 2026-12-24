@@ -2,6 +2,11 @@ name: Build and release DMG
 
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Existing release tag (e.g. v1.0.1). Leave blank on a branch for a test build.'
+        required: false
+        type: string
   push:
     tags: ['v[0-9]+.[0-9]+.[0-9]+']
 
@@ -10,13 +15,38 @@ permissions:
 
 jobs:
   package:
+    if: github.event_name != 'push' || !github.event.deleted
     runs-on: macos-15
     timeout-minutes: 25
     permissions:
       contents: write
     steps:
+      - name: Choose source and release version
+        id: source
+        env:
+          REQUESTED_TAG: ${{ inputs.release_tag }}
+        run: |
+          tag="$REQUESTED_TAG"
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            if [[ -n "$tag" && "$tag" != "$GITHUB_REF_NAME" ]]; then
+              echo "::error::Release tag must match the selected tag."
+              exit 1
+            fi
+            tag="$GITHUB_REF_NAME"
+          fi
+          if [[ -z "$tag" ]]; then
+            echo "ref=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          elif [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "ref=refs/tags/$tag" >> "$GITHUB_OUTPUT"
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Expected a version tag such as v1.0.1."
+            exit 1
+          fi
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ steps.source.outputs.ref }}
           persist-credentials: false
 
       - name: Run tests
@@ -25,9 +55,11 @@ jobs:
             -destination 'platform=macOS,arch=arm64' -derivedDataPath "$RUNNER_TEMP/tests" test
 
       - name: Build and verify disk image
+        env:
+          RELEASE_TAG: ${{ steps.source.outputs.tag }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
-            ./scripts/build-dmg.sh "${GITHUB_REF_NAME#v}"
+          if [[ -n "$RELEASE_TAG" ]]; then
+            ./scripts/build-dmg.sh "${RELEASE_TAG#v}"
           else
             ./scripts/build-dmg.sh
           fi
@@ -35,7 +67,7 @@ jobs:
           shasum -a 256 -c *.dmg.sha256
 
       - name: Save manual build
-        if: github.event_name == 'workflow_dispatch'
+        if: steps.source.outputs.tag == ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mntr-arm64
@@ -45,10 +77,11 @@ jobs:
           if-no-files-found: error
 
       - name: Publish tagged release
-        if: github.event_name == 'push' && github.ref_type == 'tag'
+        if: steps.source.outputs.tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.source.outputs.tag }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/*.dmg dist/*.dmg.sha256 \
-            --repo "$GITHUB_REPOSITORY" --verify-tag --title "mntr $GITHUB_REF_NAME" \
+          gh release create "$RELEASE_TAG" dist/*.dmg dist/*.dmg.sha256 \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "mntr $RELEASE_TAG" \
             --generate-notes --notes "Apple silicon, macOS 14+. Drag mntr to Applications. This build is ad hoc signed and has not been notarized by Apple. Gatekeeper may block it."
