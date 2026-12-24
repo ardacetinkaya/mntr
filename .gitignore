@@ -1,0 +1,44 @@
+# macOS and Xcode user state
+.DS_Store
+._*
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad/
+*.xccheckout
+*.xcscmblueprint
+
+# Local builds, archives and diagnostics
+.build/
+build/
+DerivedData/
+.swiftpm/
+*.app/
+*.dSYM/
+*.xcarchive/
+*.xcresult/
+*.profraw
+*.log
+*.trace/
+*.crash
+
+# Local settings and credentials
+.env
+.env.*
+*.local.xcconfig
+Secrets.xcconfig
+*.p8
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.keychain
+*.keychain-db
+
+# Editor state
+.idea/
+.vscode/
+*.swp
+*~

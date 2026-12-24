@@ -1,0 +1,35 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 77;
+ objects = {
+ 000000000000000000000A01 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = YES; LastUpgradeCheck = 2630;}; buildConfigurationList = 000000000000000000000A10; developmentRegion = en; knownRegions = (en, Base); mainGroup = 000000000000000000000A02; productRefGroup = 000000000000000000000A03; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000A04,000000000000000000000A05);};
+ 000000000000000000000A02 = {isa = PBXGroup; children = (000000000000000000000A06,000000000000000000000A07,000000000000000000000A03); sourceTree = "<group>";};
+ 000000000000000000000A03 = {isa = PBXGroup; children = (000000000000000000000A08,000000000000000000000A09); name = Products; sourceTree = "<group>";};
+ 000000000000000000000A06 = {isa = PBXFileSystemSynchronizedRootGroup; path = mntr; sourceTree = "<group>";};
+ 000000000000000000000A07 = {isa = PBXFileSystemSynchronizedRootGroup; path = Tests; sourceTree = "<group>";};
+ 000000000000000000000A08 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = mntr.app; sourceTree = BUILT_PRODUCTS_DIR;};
+ 000000000000000000000A09 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = mntrTests.xctest; sourceTree = BUILT_PRODUCTS_DIR;};
+ 000000000000000000000A04 = {isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000A11; buildPhases = (000000000000000000000A20,000000000000000000000A21,000000000000000000000A22); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (000000000000000000000A06); name = mntr; productName = mntr; productReference = 000000000000000000000A08; productType = "com.apple.product-type.application";};
+ 000000000000000000000A05 = {isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000A12; buildPhases = (000000000000000000000A23,000000000000000000000A24,000000000000000000000A25); buildRules = (); dependencies = (000000000000000000000A26); fileSystemSynchronizedGroups = (000000000000000000000A07); name = mntrTests; productName = mntrTests; productReference = 000000000000000000000A09; productType = "com.apple.product-type.bundle.unit-test";};
+ 000000000000000000000A26 = {isa = PBXTargetDependency; target = 000000000000000000000A04; targetProxy = 000000000000000000000A27;};
+ 000000000000000000000A27 = {isa = PBXContainerItemProxy; containerPortal = 000000000000000000000A01; proxyType = 1; remoteGlobalIDString = 000000000000000000000A04; remoteInfo = mntr;};
+ 000000000000000000000A20 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+ 000000000000000000000A21 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+ 000000000000000000000A22 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+ 000000000000000000000A23 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+ 000000000000000000000A24 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+ 000000000000000000000A25 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+ 000000000000000000000A10 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000A30,000000000000000000000A31); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+ 000000000000000000000A30 = {isa = XCBuildConfiguration; name = Debug; buildSettings = { SDKROOT = macosx; ARCHS = arm64; MACOSX_DEPLOYMENT_TARGET = 14.0; SWIFT_VERSION = 5.0; CODE_SIGN_IDENTITY = "-"; CLANG_ENABLE_MODULES = YES; GENERATE_INFOPLIST_FILE = YES; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ENABLE_TESTABILITY = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; };};
+ 000000000000000000000A31 = {isa = XCBuildConfiguration; name = Release; buildSettings = { SDKROOT = macosx; ARCHS = arm64; MACOSX_DEPLOYMENT_TARGET = 14.0; SWIFT_VERSION = 5.0; CODE_SIGN_IDENTITY = "-"; CLANG_ENABLE_MODULES = YES; GENERATE_INFOPLIST_FILE = YES; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; SWIFT_OPTIMIZATION_LEVEL = "-O"; };};
+ 000000000000000000000A11 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000A32,000000000000000000000A33); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+ 000000000000000000000A32 = {isa = XCBuildConfiguration; name = Debug; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = org.mntr.monitor; INFOPLIST_KEY_LSUIElement = YES; ENABLE_HARDENED_RUNTIME = YES; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks"; };};
+ 000000000000000000000A33 = {isa = XCBuildConfiguration; name = Release; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = org.mntr.monitor; INFOPLIST_KEY_LSUIElement = YES; ENABLE_HARDENED_RUNTIME = YES; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks"; };};
+ 000000000000000000000A12 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000A34,000000000000000000000A35); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+ 000000000000000000000A34 = {isa = XCBuildConfiguration; name = Debug; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = org.mntr.monitor.tests; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/mntr.app/Contents/MacOS/mntr"; BUNDLE_LOADER = "$(TEST_HOST)"; };};
+ 000000000000000000000A35 = {isa = XCBuildConfiguration; name = Release; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = org.mntr.monitor.tests; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/mntr.app/Contents/MacOS/mntr"; BUNDLE_LOADER = "$(TEST_HOST)"; };};
+ };
+ rootObject = 000000000000000000000A01;
+}
